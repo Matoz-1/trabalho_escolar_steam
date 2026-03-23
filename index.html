@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Segurança Cibernética</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:Arial;
+  background:#000;
+  color:#e2e8f0;
+}
+
+/* MATRIX */
+#matrix{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  z-index:-1;
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:50px;
+  background:rgba(0,0,0,0.8);
+}
+
+header h1{color:#0f0;}
+
+#typing{
+  color:#0f0;
+  margin-top:10px;
+  font-family:monospace;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  background:#111;
+}
+
+nav a{
+  padding:12px;
+  color:#0f0;
+  text-decoration:none;
+}
+
+/* SECTION */
+section{
+  max-width:1000px;
+  margin:20px auto;
+  padding:25px;
+  background:rgba(0,0,0,0.85);
+  border-radius:10px;
+}
+
+/* CARDS */
+.card{
+  background:#111;
+  padding:20px;
+  margin-top:15px;
+  border-radius:8px;
+  cursor:pointer;
+  border-left:4px solid #0f0;
+}
+
+.card:hover{
+  background:#1a1a1a;
+}
+
+/* LISTAS */
+ul{
+  line-height:1.8;
+}
+
+/* TERMINAL */
+#terminal{
+  background:black;
+  color:#0f0;
+  padding:15px;
+  font-family:monospace;
+  margin-top:20px;
+}
+
+/* SENHA */
+input{
+  padding:10px;
+  width:100%;
+}
+
+#barra{height:10px;background:#333;margin-top:10px;}
+#forca{height:100%;width:0%;}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.9);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-content{
+  background:#111;
+  padding:25px;
+  border-radius:10px;
+  max-width:700px;
+  line-height:1.6;
+}
+
+.close{
+  cursor:pointer;
+  float:right;
+  color:#0f0;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#000;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header>
+<h1><i class="fa-solid fa-user-secret"></i> Segurança Cibernética</h1>
+<p id="typing"></p>
+</header>
+
+<nav>
+<a href="#intro">Introdução</a>
+<a href="#ameaças">Ameaças</a>
+<a href="#prevencao">Prevenção</a>
+<a href="#simulador">Senha</a>
+<a href="#terminalSec">Sistema</a>
+</nav>
+
+<section id="intro">
+<h2>📘 O que é Segurança Cibernética?</h2>
+<p>
+A segurança cibernética envolve práticas, tecnologias e processos criados para proteger sistemas, redes e dados contra ataques digitais.
+Com o avanço da tecnologia, crimes virtuais estão cada vez mais sofisticados.
+</p>
+<p>
+Hoje, praticamente todas as atividades dependem da internet, como bancos, redes sociais e comunicação.
+Por isso, proteger suas informações é essencial para evitar prejuízos financeiros e vazamento de dados pessoais.
+</p>
+</section>
+
+<section id="ameaças">
+<h2>⚠️ Principais Ameaças</h2>
+
+<div class="card" onclick="abrirModal('phishing')">
+<h3>Phishing</h3>
+<p>Golpe que tenta roubar dados através de mensagens falsas.</p>
+</div>
+
+<div class="card" onclick="abrirModal('malware')">
+<h3>Malware</h3>
+<p>Software malicioso que infecta dispositivos.</p>
+</div>
+
+<div class="card" onclick="abrirModal('ransomware')">
+<h3>Ransomware</h3>
+<p>Ataque que bloqueia arquivos e exige pagamento.</p>
+</div>
+
+<div class="card" onclick="abrirModal('engenharia')">
+<h3>Engenharia Social</h3>
+<p>Manipulação psicológica para obter informações.</p>
+</div>
+
+</section>
+
+<section id="prevencao">
+<h2>🛡️ Como se proteger</h2>
+<ul>
+<li>Use senhas fortes e diferentes para cada serviço</li>
+<li>Ative autenticação em dois fatores (2FA)</li>
+<li>Evite clicar em links desconhecidos</li>
+<li>Não compartilhe informações pessoais online</li>
+<li>Mantenha sistemas atualizados</li>
+<li>Utilize antivírus confiável</li>
+<li>Evite redes Wi-Fi públicas sem proteção</li>
+</ul>
+</section>
+
+<section id="simulador">
+<h2>🔐 Teste de senha</h2>
+<input type="text" id="senha" onkeyup="verificar()">
+<div id="barra"><div id="forca"></div></div>
+<p id="texto"></p>
+</section>
+
+<section id="terminalSec">
+<h2>💻 Monitor de Sistema</h2>
+<div id="terminal"></div>
+</section>
+
+<footer>
+<p>© 2026 Segurança Digital Educacional</p>
+</footer>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="fecharModal()">X</span>
+<h2 id="titulo"></h2>
+<p id="descricao"></p>
+</div>
+</div>
+
+<script>
+/* MATRIX */
+let canvas=document.getElementById("matrix");
+let ctx=canvas.getContext("2d");
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+
+let letters="01ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+let fontSize=14;
+let columns=canvas.width/fontSize;
+let drops=[];
+for(let i=0;i<columns;i++){drops[i]=1;}
+
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#0f0";
+ctx.font=fontSize+"px monospace";
+
+for(let i=0;i<drops.length;i++){
+let text=letters[Math.floor(Math.random()*letters.length)];
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+if(drops[i]*fontSize>canvas.height&&Math.random()>0.975){drops[i]=0;}
+drops[i]++;
+}}
+setInterval(draw,33);
+
+/* DIGITANDO */
+let texto="Inicializando sistema... Proteção ativa... Monitorando ameaças...";
+let i=0;
+function digitar(){
+if(i<texto.length){
+document.getElementById("typing").innerHTML+=texto.charAt(i);
+i++;
+setTimeout(digitar,40);
+}}
+digitar();
+
+/* TERMINAL */
+let linhas=[
+"Conectando ao sistema...",
+"Verificando segurança...",
+"Firewall ativo ✔",
+"Antivírus atualizado ✔",
+"Sistema protegido ✔"
+];
+
+let index=0;
+function terminal(){
+if(index<linhas.length){
+document.getElementById("terminal").innerHTML+=linhas[index]+"<br>";
+index++;
+setTimeout(terminal,700);
+}}
+terminal();
+
+/* SENHA */
+function verificar(){
+let senha=document.getElementById("senha").value;
+let forca=document.getElementById("forca");
+let texto=document.getElementById("texto");
+
+let nivel=0;
+if(senha.length>5)nivel++;
+if(senha.match(/[A-Z]/))nivel++;
+if(senha.match(/[0-9]/))nivel++;
+if(senha.match(/[^A-Za-z0-9]/))nivel++;
+
+if(nivel==1){forca.style.width="25%";forca.style.background="red";texto.innerText="Fraca";}
+else if(nivel==2){forca.style.width="50%";forca.style.background="orange";texto.innerText="Média";}
+else if(nivel==3){forca.style.width="75%";forca.style.background="yellow";texto.innerText="Boa";}
+else if(nivel==4){forca.style.width="100%";forca.style.background="green";texto.innerText="Forte";}
+else{texto.innerText="";}
+}
+
+/* MODAL */
+function abrirModal(tipo){
+let titulo=document.getElementById("titulo");
+let descricao=document.getElementById("descricao");
+
+if(tipo==="phishing"){
+titulo.innerText="Phishing";
+descricao.innerText="Phishing é um ataque que utiliza mensagens falsas para enganar usuários e obter informações confidenciais como senhas e dados bancários. Esses ataques geralmente imitam empresas confiáveis.\n\nPara evitar, sempre verifique links e nunca forneça dados pessoais em sites desconhecidos.";
+}
+
+if(tipo==="malware"){
+titulo.innerText="Malware";
+descricao.innerText="Malware é um software malicioso projetado para causar danos, roubar dados ou controlar dispositivos sem autorização.\n\nEle pode ser instalado por downloads suspeitos ou e-mails. Use antivírus e mantenha o sistema atualizado.";
+}
+
+if(tipo==="ransomware"){
+titulo.innerText="Ransomware";
+descricao.innerText="Ransomware bloqueia arquivos e exige pagamento para liberar o acesso.\n\nA melhor defesa é fazer backups frequentes e evitar arquivos desconhecidos.";
+}
+
+if(tipo==="engenharia"){
+titulo.innerText="Engenharia Social";
+descricao.innerText="Engenharia social manipula pessoas para obter informações confidenciais.\n\nDesconfie de mensagens urgentes e pedidos de dados.";
+}
+
+document.getElementById("modal").style.display="flex";
+}
+
+function fecharModal(){
+document.getElementById("modal").style.display="none";
+}
+
+window.onclick=function(e){
+let modal=document.getElementById("modal");
+if(e.target===modal){modal.style.display="none";}
+}
+</script>
+
+</body>
+</html>
